@@ -1,0 +1,135 @@
+/* FUENTE */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;900&display=swap');
+
+/* 🌌 FONDO */
+body {
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at center, #050505 0%, #000 100%);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px; /* MÁS PROFUNDIDAD */
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+}
+
+/* 🎮 ESCENARIO */
+.escenario-interactivo {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-style: preserve-3d;
+    cursor: grab;
+}
+
+.escenario-interactivo:active {
+    cursor: grabbing;
+}
+
+/* 🌌 UNIVERSO */
+.universo-3d {
+    position: relative;
+    transform-style: preserve-3d;
+    width: 0;
+    height: 0;
+}
+
+/* 💘 TITULO */
+.titulo-3d {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: 2.8rem;
+    font-weight: 900;
+    white-space: nowrap;
+    text-align: center;
+    letter-spacing: 4px;
+    text-shadow: 
+        0 0 20px rgba(255,255,255,0.8),
+        0 0 40px rgba(255,255,255,0.4);
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* ☀️ SOL */
+.sol {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 90px;
+    height: 90px;
+    background: radial-gradient(circle at 35% 35%, #ffffff 0%, #fff700 20%, #ff8c00 60%, #ff4500 100%);
+    border-radius: 50%;
+    box-shadow: 
+        0 0 30px #ffcc00,
+        0 0 60px rgba(255,140,0,0.6),
+        0 0 120px rgba(255,69,0,0.3);
+    z-index: 10;
+
+    animation: pulso 4s ease-in-out infinite;
+}
+
+@keyframes pulso {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.08); }
+}
+
+/* 🪐 ÓRBITAS */
+.orbita-planeta, .orbita-texto {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+    transform-style: preserve-3d;
+    pointer-events: none;
+}
+
+/* 🎯 ELEMENTOS 3D */
+.sprite-3d {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+    transition: opacity 0.3s ease;
+}
+
+/* 🪐 PLANETAS */
+.cuerpo-planeta {
+    border-radius: 50%;
+    box-shadow: 
+        inset -10px -10px 20px rgba(0,0,0,0.8),
+        0 0 10px rgba(255,255,255,0.15);
+}
+
+/* 💬 TEXTO */
+.etiqueta-texto {
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 6px 14px;
+    border-radius: 50px;
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    border: 0.5px solid rgba(255,255,255,0.2);
+    box-shadow: 
+        0 4px 15px rgba(0,0,0,0.2),
+        0 0 15px rgba(255,255,255,0.05);
+
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+
+    transform: translateZ(0);
+    will-change: transform;
+
+    cursor: default;
+}
